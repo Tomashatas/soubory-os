@@ -1,1 +1,154 @@
-h
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veselé Vánoce</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #183a2c 0%, #0b1c15 100%);
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      width: 100%;
+      padding: 50px 30px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 215, 0, 0.35);
+      border-radius: 24px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.45);
+      letter-spacing: 1px;
+    }
+
+    .tree-box {
+      font-size: 4.5rem;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+    }
+
+    .ornaments {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .bauble {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      box-shadow: inset -6px -6px 12px rgba(0, 0, 0, 0.35), 0 6px 15px rgba(0, 0, 0, 0.3);
+      animation: swing 3s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    .bauble::before {
+      content: '';
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 7px;
+      background: #d4af37;
+      border-radius: 2px;
+    }
+
+    .bauble.red {
+      background: radial-gradient(circle at 30% 30%, #ff6b6b, #b30000);
+      animation-delay: 0s;
+    }
+
+    .bauble.gold {
+      background: radial-gradient(circle at 30% 30%, #fff099, #d4a017);
+      animation-delay: 0.5s;
+    }
+
+    .bauble.blue {
+      background: radial-gradient(circle at 30% 30%, #6bc5ff, #004e92);
+      animation-delay: 1s;
+    }
+
+    @keyframes swing {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(6deg); }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #fff;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="tree-box">🎄</div>
+
+    <div class="ornaments" aria-hidden="true">
+      <div class="bauble red"></div>
+      <div class="bauble gold"></div>
+      <div class="bauble blue"></div>
+    </div>
+
+    <h1>Veselé Vánoce!</h1>
+  </main>
+
+  <script>
+    function createSnowflake() {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = '❄';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+      flake.style.opacity = Math.random() * 0.7 + 0.3;
+
+      const duration = Math.random() * 4 + 4;
+      flake.style.animationDuration = duration + 's';
+
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), duration * 1000);
+    }
+
+    setInterval(createSnowflake, 250);
+  </script>
+
+</body>
+</html>
+
